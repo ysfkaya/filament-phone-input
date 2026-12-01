@@ -316,7 +316,7 @@ class PhoneInput extends Field implements HasAffixActions
 
     public function displayNumberFormat(PhoneInputNumberType | Closure $format): static
     {
-        $this->displayNumberFormat = $format->value;
+        $this->displayNumberFormat = $format instanceof Closure ? $format : $format->value;
 
         return $this;
     }
@@ -330,7 +330,7 @@ class PhoneInput extends Field implements HasAffixActions
 
     public function focusNumberFormat(PhoneInputNumberType | false | Closure $format): static
     {
-        if ($format !== false) {
+        if ($format instanceof PhoneInputNumberType) {
             $format = $format->value;
         }
 
@@ -422,7 +422,10 @@ class PhoneInput extends Field implements HasAffixActions
 
     public function getCustomPlaceholder(): ?RawJs
     {
-        return $this->evaluate($this->customPlaceholder);
+        $value = $this->evaluate($this->customPlaceholder);
+
+        // intl-tel-input expects a function, so a string is the JavaScript source of one
+        return is_string($value) ? RawJs::make($value) : $value;
     }
 
     public function dropdownContainer(string | null | Closure $value): static
