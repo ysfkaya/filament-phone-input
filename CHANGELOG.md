@@ -2,6 +2,18 @@
 
 All notable changes to `filament-phone-input` will be documented in this file
 
+## v4.2.7 - 2026-12-01
+
+### What's Changed
+
+* fix: accept closures in number format setters and string custom placeholders by @iefken in https://github.com/ysfkaya/filament-phone-input/pull/137
+
+### New Contributors
+
+* @iefken made their first contribution in https://github.com/ysfkaya/filament-phone-input/pull/137
+
+**Full Changelog**: https://github.com/ysfkaya/filament-phone-input/compare/v4.2.6...v4.2.7
+
 ## v4.2.6 - 2026-10-27
 
 ### What's Changed
@@ -39,6 +51,7 @@ All notable changes to `filament-phone-input` will be documented in this file
   PhoneInput::make('mobile')
       ->countryStatePath('country_code')
       ->inputNumberFormat(PhoneInputNumberType::E164) // now respected — stores +61411xxx123
+  
   
   
   
@@ -334,6 +347,7 @@ The flag images have been updated in the latest version of the `intl-tel-input` 
 
 ```bash
 php artisan vendor:publish --tag="filament-phone-input-assets" --force
+
 
 
 
