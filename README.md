@@ -57,6 +57,9 @@
 <a href="#auto-placeholder">Auto Placeholder</a>
 </li>
 <li>
+<a href="#custom-placeholder">Custom Placeholder</a>
+</li>
+<li>
 <a href="#custom-container">Custom Container</a>
 </li>
 <li>
@@ -405,6 +408,25 @@ You may set the auto placeholder type by using the `autoPlaceholder` method:
 PhoneInput::make('phone')
     ->autoPlaceholder('aggressive'), // default is 'polite'
 ```
+
+#### Custom Placeholder
+
+---
+
+You may change the generated placeholder by passing a JavaScript function to the `customPlaceholder` method. The function receives the example number for the selected country and the country data, and returns the placeholder text:
+
+```php
+use Filament\Support\RawJs;
+
+PhoneInput::make('phone')
+    ->customPlaceholder(RawJs::make("(placeholder, countryData) => 'e.g. ' + placeholder")),
+```
+
+> [!NOTE]
+> A string is treated as the JavaScript source of that function, not as placeholder text, so `->customPlaceholder('e.g. 555')` breaks the field in the browser. For a fixed placeholder text, use `->placeholder('...')` instead.
+
+> [!WARNING]
+> Use single quotes inside the JavaScript. The function is rendered inside a double-quoted HTML attribute, so double quotes break the field.
 
 #### Custom Container
 

@@ -7,4 +7,11 @@ parameters:
         - src
     tmpDir: build/phpstan
     checkModelProperties: true
+    ignoreErrors:
+        -
+            # `Exposed` only exists since Filament 4.16 / 5.11; keep the deprecated parent until the minimum version is raised
+            message: '#ExposedLivewireMethod is deprecated#'
+            identifier: attribute.deprecated
+            path: src/Forms/PhoneInput.php
+            reportUnmatched: false
 
