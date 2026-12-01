@@ -1,5 +1,6 @@
 <?php
 
+use Filament\Support\RawJs;
 use libphonenumber\PhoneNumberFormat;
 use libphonenumber\PhoneNumberType;
 use Ysfkaya\FilamentPhoneInput\Forms\PhoneInput;
@@ -189,6 +190,24 @@ test('table column formats with country code', function ($type) {
     [PhoneInputNumberType::NATIONAL->value],
     [PhoneInputNumberType::RFC3966->value],
 ]);
+
+it('accepts a closure for the display and focus number formats', function () {
+    $input = PhoneInput::make('phone')
+        ->displayNumberFormat(fn () => PhoneInputNumberType::E164)
+        ->focusNumberFormat(fn () => PhoneInputNumberType::INTERNATIONAL);
+
+    expect($input->getDisplayNumberFormat())->toBe('E164')
+        ->and($input->getFocusNumberFormat())->toBe('INTERNATIONAL');
+});
+
+it('accepts a string custom placeholder as a javascript function', function () {
+    $placeholder = PhoneInput::make('phone')
+        ->customPlaceholder('(placeholder) => "e.g. " + placeholder')
+        ->getCustomPlaceholder();
+
+    expect($placeholder)->toBeInstanceOf(RawJs::class)
+        ->and((string) $placeholder)->toBe('(placeholder) => "e.g. " + placeholder');
+});
 
 it('does not use debugging functions', function () {
     expect(['dd', 'dump', 'var_dump', 'print_r', 'ray'])->not->toBeUsed();
