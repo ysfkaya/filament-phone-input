@@ -31,6 +31,8 @@ class BrowserTestCase extends Orchestra
 
         Browser::mixin(new DuskBrowserMacros);
 
+        $this->stashServingApplicationHook();
+
         $this->artisan('filament:assets');
         $this->artisan('vendor:publish', ['--tag' => 'filament-phone-input-assets', '--force' => true]);
     }
@@ -42,6 +44,16 @@ class BrowserTestCase extends Orchestra
         }
 
         return parent::createApplication();
+    }
+
+    /**
+     * Testbench Dusk unserializes the stashed serving hook on every request,
+     * even when none is set. On PHP 8.6 unserializing that empty value raises
+     * a warning, which Laravel turns into a 500 for every page.
+     */
+    protected function stashServingApplicationHook(): void
+    {
+        $this->beforeServingApplication(static function (): void {});
     }
 
     public function makeACleanSlate()
