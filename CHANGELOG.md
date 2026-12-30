@@ -2,6 +2,15 @@
 
 All notable changes to `filament-phone-input` will be documented in this file
 
+## v4.2.9 - 2026-12-30
+
+### What's Changed
+
+* fix: stop leaking tailwind's custom property fallback into the host page by @ysfkaya in https://github.com/ysfkaya/filament-phone-input/pull/142 (fixes #139, Filament input borders disappearing in Safari 27.3)
+* Support PHP 8.3–8.6 in CI and fix browser tests on PHP 8.6
+
+**Full Changelog**: https://github.com/ysfkaya/filament-phone-input/compare/v4.2.8...v4.2.9
+
 ## v4.2.8 - 2026-12-13
 
 ### What's Changed
